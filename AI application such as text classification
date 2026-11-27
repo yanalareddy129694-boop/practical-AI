@@ -1,0 +1,44 @@
+
+# Text Classification using Naive Bayes
+
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+# Training data
+messages = [
+    "Win a free prize now",
+    "Claim your free gift",
+    "Congratulations you won money",
+    "Hello how are you",
+    "Are you coming to class",
+    "Let us meet tomorrow"
+]
+
+# Labels
+labels = [
+    "Spam",
+    "Spam",
+    "Spam",
+    "Normal",
+    "Normal",
+    "Normal"
+]
+
+# Convert text into numbers
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(messages)
+
+# Train the AI model
+model = MultinomialNB()
+model.fit(X, labels)
+
+# Get user input
+text = input("Enter a message: ")
+
+# Predict message category
+data = vectorizer.transform([text])
+prediction = model.predict(data)
+
+# Display result
+print("Message:", text)
+print("Prediction:", prediction[0])
